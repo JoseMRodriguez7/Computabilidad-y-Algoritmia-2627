@@ -142,12 +142,12 @@ Grammar Automata::ConvertToGrammar() const {
   std::set<std::string> non_terminals;
   std::vector<Production> productions;
 
-  // 1. Símbolos terminales
+  // Símbolos terminales
   for (const Symbol& sym : alphabet_.Getsymbols()) {
     terminals.insert(std::string(1, sym.get_symbol()));
   }
 
-  // 2. Diccionario para traducir ID numérico a Letra Mayúscula
+  // Diccionario para traducir ID numérico a Letra Mayúscula
   std::map<int, std::string> id_to_letter;
   char next_letter = 'A';
   
@@ -158,36 +158,35 @@ Grammar Automata::ConvertToGrammar() const {
       id_to_letter[state_id] = "S";
     } else {
       if (next_letter == 'S') {
-        next_letter++; // Saltamos la 'S' normal para no duplicar el símbolo de arranque
+        next_letter++;
       }
       id_to_letter[state_id] = std::string(1, next_letter);
       next_letter++;
     }
-    // Añadimos la letra resultante al conjunto de no terminales
     non_terminals.insert(id_to_letter[state_id]);
   }
 
-  // El símbolo de arranque ahora está garantizado que es "S"
+  // El símbolo de arranque
   std::string start_symbol = "S";
 
-  // 3. Recorrer los estados para generar las producciones
+  // Recorremos los estados para generar las producciones
   for (const auto& par_estado : states_) {
     const State& current_state = par_estado.second;
     std::string current_non_terminal = id_to_letter[par_estado.first];
 
-    // Producciones normales (q -> ap)
+    // Producciones normales
     for (const Symbol& sym : alphabet_.Getsymbols()) {
       int destination = current_state.Transit(sym);
       if (destination != -1) {
         Production new_production;
         new_production.left_side = current_non_terminal;
-        // Ahora usamos el diccionario para traducir el ID del estado destino a su letra
+        // Traducimos el ID a letra mayúscula
         new_production.right_side = std::string(1, sym.get_symbol()) + id_to_letter[destination];
         productions.push_back(new_production);
       }
     }
 
-    // Producción de cadena vacía si es de aceptación (q -> &)
+    // Producción de cadena vacía si es de aceptación
     if (current_state.IsAcceptance()) {
       Production epsilon_production;
       epsilon_production.left_side = current_non_terminal;

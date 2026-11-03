@@ -48,7 +48,7 @@ class Grammar {
    * @brief Vuelca la especificación de la gramática en un fichero de texto plano.
    * @param filename Nombre del fichero con extensión .gra donde se escribirá la gramática.
    */
-  void WriteToFile(const std::string& filename) const;
+  void WriteToFile(const std::string& filename, bool alt_format = false) const;
 
  private:
   std::set<std::string> terminals_;         /// Conjunto de símbolos terminales de la gramática.

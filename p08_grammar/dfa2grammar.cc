@@ -44,7 +44,7 @@ int main(int argc, char* argv[]) {
   }
 
   // Verificación del número correcto de parámetros
-  if (argc != 3) {
+  if (argc > 4 || argc == 2 || argc == 1) {
     std::cerr << "Modo de empleo: ./dfa2grammar input.dfa output.gra\n";
     std::cerr << "Pruebe './dfa2grammar --help' para más información.\n";
     return 1;
@@ -53,6 +53,10 @@ int main(int argc, char* argv[]) {
   // Extracción de los nombres de los ficheros
   std::string input_filename{argv[1]};
   std::string output_filename{argv[2]};
+  bool alt_format{false};
+  if (argc == 4 && std::string(argv[3]) == "alt") {
+    alt_format = true;
+  }
 
   // 1. Construir el autómata a partir de la especificación del fichero
   Automata dfa(input_filename);
@@ -61,7 +65,7 @@ int main(int argc, char* argv[]) {
   Grammar regular_grammar = dfa.ConvertToGrammar();
 
   // 3. Volcar la especificación de la gramática en el fichero de salida
-  regular_grammar.WriteToFile(output_filename);
+  regular_grammar.WriteToFile(output_filename, alt_format);
 
   return 0;
 }
