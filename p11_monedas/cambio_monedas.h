@@ -2,13 +2,11 @@
 // Grado en Ingeniería Informática
 // Asignatura: Computabilidad y algoritmia
 // Curso: 2º
-// Practica
-// Fecha: 16/09/2026
-// Autor: Armando Jose Castro Peña
-// Correo: armando.castro.31@ull.edu.es.com
-// Archivo:
-// Referencias:
-// Historial de revisiones:
+// Práctica 11: Algoritmos Voraces (Greedy). Cambio de monedas.
+// Fecha: 10/12/2026
+// Autor: Jose Manuel Rodriguez Rodriguez
+// Correo: alu0101815671@ull.edu.es
+// Compilar: make 
 
 #ifndef CAMBIO_MONEDAS_H_
 #define CAMBIO_MONEDAS_H_

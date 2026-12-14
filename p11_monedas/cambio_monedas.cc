@@ -3,7 +3,7 @@
 // Asignatura: Computabilidad y algoritmia
 // Curso: 2º
 // Práctica 11: Algoritmos Voraces (Greedy). Cambio de monedas.
-// Fecha: 16/09/2026
+// Fecha: 10/12/2026
 // Autor: Jose Manuel Rodriguez Rodriguez
 // Correo: alu0101815671@ull.edu.es
 // Compilar: make 
