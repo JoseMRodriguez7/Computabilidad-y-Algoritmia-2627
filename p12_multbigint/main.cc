@@ -20,7 +20,7 @@ namespace {
 
 Bigint GenerateRandomBigint(size_t num_digits) {
   if (num_digits == 0) {
-    return Bigint(0);
+    return Bigint();  // Sin 0 dentro para evitar ambigüedad con const char*
   }
   std::random_device rd;
   std::mt19937 gen(rd());
